@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Introduction video</title>
+<style>
+  :root {
+    --tamil: "Nirmala UI", "Noto Sans Tamil", "Latha", system-ui, sans-serif;
+    --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --speed: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0b0b10; color: #fff; font-family: var(--ui);
+    display: grid; place-items: center; overflow: hidden;
+  }
+
+  /* ---------- 9:16 stage ---------- */
+  .stage {
+    position: relative; overflow: hidden; isolation: isolate;
+    height: min(100vh, 177.78vw); aspect-ratio: 9 / 16;
+    background: #111; cursor: pointer; user-select: none;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  }
+  @media (min-width: 700px) { .stage { height: min(94vh, 177.78vw); border-radius: 22px; } }
+
+  /* ---------- scene layers ---------- */
+  .scene { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+  .scene.active { opacity: 1; }
+  .sky { position: absolute; inset: -8%; animation: kenburns calc(22s / var(--speed)) ease-in-out infinite alternate; }
+  @keyframes kenburns {
+    from { transform: scale(1) translate(0, 0); }
+    to   { transform: scale(1.12) translate(-2%, 1.5%); }
+  }
+  .orb {
+    position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; left: 58%; top: 12%;
+    filter: blur(1px); animation: rise calc(16s / var(--speed)) ease-out forwards;
+  }
+  .orb.sun  { background: radial-gradient(circle, #fff7d6 0%, #ffd27a 45%, rgba(255,170,80,0) 72%); }
+  .orb.moon { background: radial-gradient(circle, #f4f6ff 0%, #c9d2ff 40%, rgba(160,170,255,0) 70%); }
+  @keyframes rise { from { transform: translateY(40%); opacity: .2; } to { transform: translateY(0); opacity: 1; } }
+
+  .ground {
+    position: absolute; left: -10%; right: -10%; bottom: -6%; height: 34%;
+    border-radius: 50% 50% 0 0 / 30% 30% 0 0; opacity: .85;
+  }
+
+  .hero {
+    position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%);
+    display: flex; gap: 4%; justify-content: center; align-items: flex-end; width: 90%;
+  }
+  .hero span {
+    font-size: clamp(40px, 13vmin, 120px); line-height: 1;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));
+    animation: bob calc(4s / var(--speed)) ease-in-out infinite;
+  }
+  .hero span:nth-child(2) { font-size: clamp(56px, 19vmin, 170px); animation-delay: -1.3s; }
+  .hero span:nth-child(3) { animation-delay: -2.6s; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8%) rotate(3deg); } }
+  .scene.active .hero { animation: pop .9s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes pop {
+    from { transform: translate(-50%, -30%) scale(.3); opacity: 0; }
+    to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  }
+
+  .particles { position: absolute; inset: 0; pointer-events: none; }
+  .particles i {
+    position: absolute; bottom: -10%; font-style: normal; opacity: 0;
+    animation: float calc(var(--d) / var(--speed)) linear infinite; animation-delay: var(--delay);
+  }
+  @keyframes float {
+    0%   { transform: translate(0, 0) rotate(0); opacity: 0; }
+    10%  { opacity: .9; }
+    90%  { opacity: .9; }
+    100% { transform: translate(var(--dx), -120vh) rotate(var(--rot)); opacity: 0; }
+  }
+
+  .vignette { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,.72) 100%); }
+
+  /* ---------- overlay UI ---------- */
+  .bars { position: absolute; top: 14px; left: 12px; right: 12px; display: flex; gap: 5px; z-index: 5; }
+  .bars div { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .bars b { display: block; height: 100%; width: 0; background: #fff; }
+
+  .badge {
+    position: absolute; top: 28px; right: 14px; z-index: 5; font-size: 11px; letter-spacing: .02em;
+    padding: 5px 9px; border-radius: 999px; background: rgba(0,0,0,.38); backdrop-filter: blur(6px);
+  }
+  .who { position: absolute; top: 28px; left: 14px; z-index: 5; font-weight: 600; font-size: 14px;
+    text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+
+  .caption {
+    position: absolute; left: 7%; right: 7%; top: 62%; z-index: 5; text-align: center;
+    font-size: clamp(20px, 5.6vmin, 34px); font-weight: 800; letter-spacing: -.01em;
+    text-shadow: 0 3px 18px rgba(0,0,0,.55); opacity: 0;
+  }
+  .caption.show { animation: captionIn .8s cubic-bezier(.2,.9,.3,1.2) forwards; }
+  @keyframes captionIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+
+  .subs {
+    position: absolute; left: 6%; right: 6%; bottom: 7%; z-index: 5; text-align: center;
+    font-family: var(--tamil); font-size: clamp(15px, 3.9vmin, 22px); line-height: 1.6; min-height: 3.2em;
+  }
+  .subs .w { opacity: .45; transition: opacity .2s, color .2s; }
+  .subs .w.on { opacity: 1; }
+  .subs .w.now { opacity: 1; color: #ffe08a; }
+
+  .paused-ind { position: absolute; inset: 0; display: grid; place-items: center; z-index: 6; pointer-events: none;
+    font-size: 64px; opacity: 0; transition: opacity .2s; text-shadow: 0 4px 20px rgba(0,0,0,.6); }
+  .stage.paused .paused-ind { opacity: .9; }
+  .stage.paused * { animation-play-state: paused !important; }
+
+  .sound-prompt {
+    position: absolute; left: 50%; top: 18%; transform: translateX(-50%); z-index: 8; display: none;
+    padding: 12px 20px; border-radius: 999px; border: 0; cursor: pointer; font-size: 15px; font-weight: 600;
+    background: #fff; color: #2a1238; box-shadow: 0 8px 30px rgba(0,0,0,.35); animation: pulse 1.6s infinite;
+  }
+  .sound-prompt.show { display: block; }
+
+  /* ---------- full-screen cards (start / progress / end / error) ---------- */
+  .card {
+    position: absolute; inset: 0; z-index: 10; display: none; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 18px; padding: 10%;
+    background: radial-gradient(120% 80% at 50% 0%, #3a1d4f 0%, #160f24 55%, #0b0b10 100%);
+  }
+  .card.show { display: flex; }
+  .card h1 { font-size: clamp(22px, 6vmin, 34px); font-weight: 800; line-height: 1.2; }
+  .card p { opacity: .75; font-size: 15px; line-height: 1.5; }
+  .play {
+    width: 84px; height: 84px; border-radius: 50%; border: 0; cursor: pointer; font-size: 30px;
+    background: #fff; color: #2a1238; box-shadow: 0 10px 40px rgba(255,255,255,.25);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 10px 60px rgba(255,255,255,.4); } }
+  .btn { border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; padding: 10px 22px;
+    border-radius: 999px; cursor: pointer; font-size: 14px; }
+  .meter { width: 70%; height: 6px; border-radius: 6px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .meter b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff8fb1, #ffd27a);
+    transition: width .6s ease; }
+  .spinner { width: 46px; height: 46px; border-radius: 50%; border: 3px solid rgba(255,255,255,.2);
+    border-top-color: #fff; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .heart { font-size: 54px; animation: bob 3s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky, .hero span, .particles i, .orb { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div id="scenes"></div>
+  <div class="vignette"></div>
+
+  <div class="bars" id="bars"></div>
+  <div class="who" id="who"></div>
+  <div class="badge">AI-generated</div>
+  <div class="caption" id="caption"></div>
+  <div class="subs" id="subs"></div>
+  <div class="paused-ind">❚❚</div>
+  <button class="sound-prompt" id="soundBtn">🔇 Tap for sound</button>
+
+  <div class="card" id="loadingCard">
+    <div class="spinner"></div>
+    <h1 id="loadingTitle">Creating your video…</h1>
+    <p id="loadingStep">Getting started</p>
+    <div class="meter"><b id="meter"></b></div>
+  </div>
+
+  <div class="card" id="startCard">
+    <div class="heart">💛</div>
+    <h1 id="startTitle"></h1>
+    <p id="startSub"></p>
+    <button class="play" id="playBtn" aria-label="Play">▶</button>
+  </div>
+
+  <div class="card" id="endCard">
+    <div class="heart">💛</div>
+    <h1 id="endTitle"></h1>
+    <p>AI-generated introduction based only on what they shared.</p>
+    <button class="btn" id="replayBtn">↻ Watch again</button>
+  </div>
+
+  <div class="card" id="errorCard">
+    <h1>Something went wrong</h1>
+    <p id="errorText"></p>
+  </div>
+</div>
+
+<script>
+/* ---------- look of each scene "setting" ---------- */
+const LOOKS = {
+  morning:     { sky: ["#ffb88c", "#ffd8a8", "#bfe3ff"], ground: "#7fb77e", orb: "sun",  hero: ["☕", "🌅", "🏃"], fx: ["✨", "🐦", "☁️"] },
+  home:        { sky: ["#f6d5b8", "#fbe8d3", "#fff6ec"], ground: "#c89f7a", orb: null,   hero: ["🪴", "🏡", "🛋️"], fx: ["✨", "🍃"] },
+  work:        { sky: ["#7f9cf5", "#a5b8f8", "#dbe4ff"], ground: "#5a6b9c", orb: null,   hero: ["💻", "🏢", "📈"], fx: ["✨", "💡"] },
+  kitchen:     { sky: ["#ffcf99", "#ffe3c2", "#fff3e3"], ground: "#c97b4a", orb: null,   hero: ["🧅", "🍳", "🌶️"], fx: ["♨️", "🌿", "✨"] },
+  music:       { sky: ["#6a3fb5", "#b05ad1", "#ff9ccf"], ground: "#3b2a6b", orb: "moon", hero: ["🎶", "🎸", "🎵"], fx: ["🎵", "🎶", "✨"] },
+  travel:      { sky: ["#4facfe", "#7fd3ff", "#d4f1ff"], ground: "#5fa86a", orb: "sun",  hero: ["🎒", "✈️", "🏔️"], fx: ["☁️", "🗺️", "✨"] },
+  nature:      { sky: ["#8fd3a6", "#c3ebc4", "#eafbe6"], ground: "#4c9a5b", orb: "sun",  hero: ["🌳", "🌸", "🌿"], fx: ["🍃", "🌼", "🦋"] },
+  sports:      { sky: ["#56ccf2", "#8ee0ff", "#d6f6ff"], ground: "#3fa34d", orb: "sun",  hero: ["👟", "🏏", "🏸"], fx: ["✨", "⚡"] },
+  reading:     { sky: ["#c79f7b", "#e5c9a8", "#f7ead8"], ground: "#8a6249", orb: null,   hero: ["🕯️", "📚", "☕"], fx: ["✨", "🍂"] },
+  art:         { sky: ["#ff9a9e", "#fad0c4", "#fbc2eb"], ground: "#a06ab4", orb: null,   hero: ["🖌️", "🎨", "✏️"], fx: ["🌈", "✨", "🎨"] },
+  city:        { sky: ["#232b5c", "#4b3f8c", "#f08a5d"], ground: "#1d1f3a", orb: "moon", hero: ["🚕", "🏙️", "💡"], fx: ["✨", "⭐"] },
+  evening:     { sky: ["#2c3e7a", "#b0558f", "#ffa36c"], ground: "#3b2d4f", orb: "moon", hero: ["🌙", "🌅", "✨"], fx: ["⭐", "✨"] },
+  family:      { sky: ["#ffd3a5", "#fda085", "#ffe9d6"], ground: "#c07a5a", orb: "sun",  hero: ["🌼", "🏡", "❤️"], fx: ["💛", "✨", "🌸"] },
+  celebration: { sky: ["#f857a6", "#ff5858", "#ffc371"], ground: "#8a2b5a", orb: null,   hero: ["🎉", "🪔", "🎊"], fx: ["✨", "🎊", "💫"] },
+};
+const MOOD_SPEED = { calm: 0.75, dreamy: 0.7, warm: 0.9, joyful: 1.15, energetic: 1.4 };
+const STEP_TEXT = {
+  queued: "Getting started", scripting: "Writing your story…",
+  voicing: "Recording your Tamil voice…", succeeded: "Ready", failed: "Failed",
+};
+
+const $ = (id) => document.getElementById(id);
+const stage = $("stage");
+const jobId = location.pathname.split("/").filter(Boolean).pop();
+
+// ONE audio element for the whole video. Browsers with strict autoplay rules
+// (Edge "Limit media autoplay", Safari/iOS) only let the element the user
+// tapped make sound, so every scene must play through this same element.
+const player = new Audio();
+player.preload = "auto";
+let job = null, current = -1, paused = false, ended = false, raf = 0;
+
+function show(cardId) {
+  for (const c of document.querySelectorAll(".card")) c.classList.toggle("show", c.id === cardId);
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- build visuals ---------- */
+function buildScene(scene) {
+  const look = LOOKS[scene.setting] || LOOKS.home;
+  const el = document.createElement("div");
+  el.className = "scene";
+  el.style.setProperty("--speed", MOOD_SPEED[scene.mood] || 1);
+  const [a, b, c] = look.sky;
+  let html = `<div class="sky" style="background:linear-gradient(180deg, ${a} 0%, ${b} 55%, ${c} 100%)"></div>`;
+  if (look.orb) html += `<div class="orb ${look.orb}"></div>`;
+  html += `<div class="ground" style="background:linear-gradient(180deg, ${look.ground}, rgba(0,0,0,.35))"></div>`;
+  html += `<div class="hero">${look.hero.map((e) => `<span>${e}</span>`).join("")}</div>`;
+  html += `<div class="particles">`;
+  for (let i = 0; i < 14; i++) {
+    const e = look.fx[i % look.fx.length];
+    html += `<i style="left:${rnd(0, 95)}%;font-size:${rnd(14, 30)}px;--d:${rnd(9, 16)}s;--delay:${-rnd(0, 16)}s;--dx:${rnd(-60, 60)}px;--rot:${rnd(-90, 90)}deg">${e}</i>`;
+  }
+  html += `</div>`;
+  el.innerHTML = html;
+  return el;
+}
+
+/* ---------- subtitles: words lit in step with the audio ---------- */
+let subWords = [], subWeights = [];
+function setSubtitles(text) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const total = words.reduce((n, w) => n + w.length, 0) || 1;
+  let acc = 0;
+  subWeights = words.map((w) => (acc += w.length) / total);
+  $("subs").innerHTML = words.map((w) => `<span class="w">${escapeHtml(w)}</span> `).join("");
+  subWords = [...$("subs").querySelectorAll(".w")];
+}
+function updateSubtitles(frac) {
+  // Show a window of ~12 words around the current one so long narration fits.
+  let idx = subWeights.findIndex((x) => x >= frac);
+  if (idx < 0) idx = subWords.length - 1;
+  const start = Math.floor(idx / 12) * 12;
+  subWords.forEach((w, i) => {
+    w.style.display = i >= start && i < start + 12 ? "" : "none";
+    w.classList.toggle("on", i < idx);
+    w.classList.toggle("now", i === idx);
+  });
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* ---------- playback ----------
+   The whole narration is ONE audio file (all scenes joined on the server).
+   The player never switches audio; it just shows the scene whose time range
+   contains the current playback position. If there is no audio, a timer
+   drives the scenes instead. */
+const log = (...a) => console.info("[player]", ...a);
+log("version 4 (single audio file)");
+
+let starts = [], total = 0, clockStart = 0, clockOffset = 0, usingClock = false;
+
+function sceneAt(t) {
+  let i = 0;
+  while (i + 1 < starts.length && t >= starts[i + 1]) i++;
+  return i;
+}
+function now() {
+  if (!usingClock) return player.currentTime;
+  return clockOffset + (paused ? 0 : (performance.now() - clockStart) / 1000);
+}
+
+function showScene(i) {
+  current = i;
+  log("scene", i, "at", now().toFixed(2) + "s");
+  document.querySelectorAll(".scene").forEach((el, k) => el.classList.toggle("active", k === i));
+  const cap = $("caption");
+  cap.classList.remove("show"); void cap.offsetWidth;
+  cap.textContent = job.scenes[i].caption; cap.classList.add("show");
+  setSubtitles(job.scenes[i].narration_text);
+}
+
+function tick() {
+  if (ended) return;
+  const t = now();
+  if (usingClock && t >= total) return finish();
+  const i = sceneAt(t);
+  if (i !== current) showScene(i);
+  const dur = (starts[i + 1] ?? total) - starts[i];
+  const f = Math.max(0, Math.min(1, (t - starts[i]) / dur));
+  [...$("bars").children].forEach((bar, k) => (bar.firstChild.style.width = k < i ? "100%" : k > i ? "0%" : (f * 100).toFixed(1) + "%"));
+  updateSubtitles(f);
+  raf = requestAnimationFrame(tick);
+}
+
+function startClock(from) {
+  usingClock = true; clockOffset = from; clockStart = performance.now();
+}
+
+function start(from = 0) {
+  ended = false; paused = false; current = -1;
+  stage.classList.remove("paused");
+  show(null);
+  const t0 = starts[from] || 0;
+  cancelAnimationFrame(raf);
+  if (job.full_audio_url) {
+    usingClock = false;
+    player.currentTime = t0;
+    player.play().then(() => log("audio playing")).catch((err) => {
+      log("play() refused:", err && err.name, err && err.message);
+      if (err && err.name === "NotAllowedError") return askForSound();
+      startClock(t0);  // audio unusable: keep the visuals going
+    });
+  } else {
+    log("no audio for this job, using timer");
+    startClock(t0);
+  }
+  tick();
+}
+
+// The browser refused to start sound: hold and ask for a tap.
+function askForSound() {
+  paused = true; stage.classList.add("paused");
+  $("soundBtn").classList.add("show");
+}
+function retrySound(e) {
+  e.stopPropagation();
+  $("soundBtn").classList.remove("show");
+  paused = false; stage.classList.remove("paused");
+  player.play().then(() => log("audio playing after tap")).catch(() => startClock(player.currentTime));
+}
+
+function finish() {
+  if (ended) return;
+  ended = true; cancelAnimationFrame(raf); player.pause();
+  log("finished");
+  [...$("bars").children].forEach((bar) => (bar.firstChild.style.width = "100%"));
+  $("endTitle").textContent = `That was ${job.display_name} 💛`;
+  show("endCard");
+}
+
+function togglePause() {
+  if (current < 0 || ended) return;
+  paused = !paused;
+  stage.classList.toggle("paused", paused);
+  if (!usingClock) { paused ? player.pause() : player.play(); }
+  else if (paused) { clockOffset += (performance.now() - clockStart) / 1000; }
+  else { clockStart = performance.now(); }
+}
+
+/* ---------- load the job (poll while it is still being made) ---------- */
+function setUp() {
+  document.title = job.title || `${job.display_name}'s introduction`;
+  $("who").textContent = job.display_name;
+  $("startTitle").textContent = job.title || `Meet ${job.display_name}`;
+  const secs = Math.round(job.total_duration_s || 0);
+  $("startSub").textContent = `${job.scenes.length} scenes${secs ? ` · ${secs} seconds` : ""} · Tap to pause`;
+
+  const host = $("scenes");
+  host.innerHTML = "";
+  job.scenes.forEach((s) => host.appendChild(buildScene(s)));
+  $("bars").innerHTML = job.scenes.map(() => "<div><b></b></div>").join("");
+
+  starts = job.scenes.map((sc, i) => sc.start_s ?? job.scenes.slice(0, i).reduce((n, x) => n + (x.audio_duration_s || 15), 0));
+  total = job.total_duration_s || starts[starts.length - 1] + (job.scenes[job.scenes.length - 1].audio_duration_s || 15);
+  if (job.full_audio_url) { player.src = job.full_audio_url; player.load(); }
+  log("scenes start at", starts, "total", total, "audio", job.full_audio_url);
+
+  // Preview helper: /watch/{id}?autoplay=1&scene=1 jumps straight into a scene.
+  const q = new URLSearchParams(location.search);
+  if (q.get("autoplay") === "1") return start(Math.min(+q.get("scene") || 0, job.scenes.length - 1));
+  show("startCard");
+}
+
+async function load() {
+  try {
+    const res = await fetch(`/api/jobs/${jobId}`);
+    if (res.status === 404) throw new Error("This video was not found.");
+    if (!res.ok) throw new Error(`Server error (${res.status}).`);
+    job = await res.json();
+  } catch (e) {
+    $("errorText").textContent = e.message;
+    show("errorCard");
+    return;
+  }
+  if (job.status === "succeeded") return setUp();
+  if (job.status === "failed") {
+    $("errorText").textContent = job.error || "Video generation failed.";
+    return show("errorCard");
+  }
+  $("loadingStep").textContent = STEP_TEXT[job.status] || job.status;
+  $("meter").style.width = job.progress_pct + "%";
+  show("loadingCard");
+  setTimeout(load, 3000);
+}
+
+player.addEventListener("ended", finish);
+player.addEventListener("error", () => {
+  log("audio error", player.error && player.error.code, player.error && player.error.message);
+  if (!ended && current >= 0 && !usingClock) startClock(player.currentTime || 0);
+});
+player.addEventListener("stalled", () => log("audio stalled at", player.currentTime));
+$("playBtn").addEventListener("click", (e) => { e.stopPropagation(); start(); });
+$("soundBtn").addEventListener("click", retrySound);
+$("replayBtn").addEventListener("click", (e) => { e.stopPropagation(); start(); });
+stage.addEventListener("click", togglePause);
+document.addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); togglePause(); } });
+
+load();
+</script>
+</body>
+</html>

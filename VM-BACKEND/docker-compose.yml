@@ -1,0 +1,41 @@
+name: matchmaking-video
+
+services:
+  api:
+    build: .
+    container_name: matchmaking-api
+    # --reload + polling so edits made on Windows are picked up inside the container
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://app:app@postgres:5432/matchmaking
+      MEDIA_DIR: /code/data
+      WATCHFILES_FORCE_POLLING: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/code/app
+      - ./static:/code/static
+      - ./data:/code/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16
+    container_name: matchmaking-postgres
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: matchmaking
+    ports:
+      - "55433:5432"   # 5432 is taken by a local Postgres service
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d matchmaking"]
+      interval: 3s
+      retries: 10
+
+volumes:
+  pgdata:
