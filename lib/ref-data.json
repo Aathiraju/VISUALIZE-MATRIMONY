@@ -1,0 +1,79 @@
+{
+  "profileCreatedBy": [
+    {"id":1,"name":"Myself"},{"id":4,"name":"Son"},{"id":5,"name":"Daughter"},
+    {"id":8,"name":"Brother"},{"id":9,"name":"Sister"},{"id":10,"name":"Friend"},{"id":11,"name":"Relative"}
+  ],
+  "maritalStatuses": [
+    {"id":1,"name":"Never Married"},{"id":2,"name":"Widowed"},{"id":3,"name":"Divorced"},{"id":4,"name":"Awaiting Divorce"}
+  ],
+  "motherTongueGroups": [
+    {"label":"popular","items":[
+      {"id":1,"name":"Tamil"},{"id":2,"name":"Telugu"},{"id":3,"name":"Malayalam"},
+      {"id":5,"name":"Kannada"},{"id":17,"name":"Hindi"},{"id":18,"name":"Marathi"}]},
+    {"label":"other","items":[
+      {"id":4,"name":"Bengali"},{"id":14,"name":"Gujarati"},{"id":41,"name":"Punjabi"},{"id":51,"name":"Urdu"}]}
+  ],
+  "religionGroups": [
+    {"label":"popular","items":[
+      {"id":1,"name":"Hindu"},{"id":2,"name":"Christian"},{"id":3,"name":"Muslim - Shia"},
+      {"id":4,"name":"Muslim - Sunni"},{"id":5,"name":"Inter-Religion"}]},
+    {"label":"other","items":[
+      {"id":6,"name":"Buddhist"},{"id":7,"name":"Jain"},{"id":8,"name":"Sikh"}]}
+  ],
+  "heightGroups": [
+    {"label":"belowAverage","items":[{"id":1,"name":"4ft 5in - 134cm"},{"id":2,"name":"4ft 6in - 137cm"},{"id":3,"name":"4ft 7in - 139cm"}]},
+    {"label":"average","items":[{"id":4,"name":"5ft 0in - 152cm"},{"id":5,"name":"5ft 3in - 160cm"},{"id":6,"name":"5ft 6in - 168cm"}]},
+    {"label":"aboveAverage","items":[{"id":7,"name":"5ft 9in - 175cm"},{"id":8,"name":"6ft 0in - 183cm"}]},
+    {"label":"tall","items":[{"id":9,"name":"6ft 3in - 190cm"},{"id":10,"name":"6ft 6in - 198cm"}]}
+  ],
+  "educations": [
+    {"id":1,"name":"High School"},{"id":2,"name":"Diploma"},{"id":3,"name":"B.E / B.Tech"},
+    {"id":4,"name":"B.Com"},{"id":5,"name":"B.Sc"},{"id":6,"name":"MBA"},{"id":7,"name":"M.E / M.Tech"},
+    {"id":8,"name":"M.Sc"},{"id":9,"name":"Doctorate"}
+  ],
+  "occupations": [
+    {"id":1,"name":"Software Professional"},{"id":2,"name":"Teacher"},{"id":3,"name":"Doctor"},
+    {"id":4,"name":"Accountant"},{"id":5,"name":"Business Owner"},{"id":6,"name":"Government Employee"},
+    {"id":7,"name":"Farmer"},{"id":8,"name":"Not Working"}
+  ],
+  "incomes": [
+    {"id":1,"name":"Below ₹10,000"},{"id":2,"name":"₹10,000 - ₹25,000"},{"id":3,"name":"₹25,000 - ₹50,000"},
+    {"id":4,"name":"₹50,000 - ₹1,00,000"},{"id":5,"name":"Above ₹1,00,000"}
+  ],
+  "eatingHabits": [
+    {"id":1,"name":"Vegetarian"},{"id":2,"name":"Non-Vegetarian"},{"id":3,"name":"Eggetarian"}
+  ],
+  "stateGroups": [
+    {"label":"popular","items":[
+      {"id":1,"name":"Tamil Nadu"},{"id":2,"name":"Karnataka"},{"id":3,"name":"Kerala"},
+      {"id":4,"name":"Andhra Pradesh"},{"id":5,"name":"Telangana"}]},
+    {"label":"other","items":[
+      {"id":6,"name":"Maharashtra"},{"id":7,"name":"Gujarat"},{"id":8,"name":"West Bengal"}]}
+  ],
+  "castes": {
+    "1": [
+      {"id":6,"name":"Mudaliar"},{"id":6,"name":"Nadar"},{"id":3,"name":"Iyer"},
+      {"id":2,"name":"Iyengar"},{"id":1,"name":"Chettiar"},{"id":4,"name":"Gounder"}
+    ],
+    "2": [{"id":20,"name":"Roman Catholic"},{"id":21,"name":"CSI"},{"id":22,"name":"Pentecostal"}],
+    "default": [{"id":90,"name":"Caste No Bar"},{"id":91,"name":"Other"}]
+  },
+  "subcastes": [
+    {"id":1,"name":"Sub-caste 1"},{"id":2,"name":"Sub-caste 2"},{"id":3,"name":"Sub-caste 3"},{"id":4,"name":"Don't know"}
+  ],
+  "gothras": [
+    {"id":1,"name":"Bharadwaj"},{"id":2,"name":"Kashyap"},{"id":3,"name":"Vasishta"},
+    {"id":4,"name":"Atri"},{"id":5,"name":"Gautam"},{"id":6,"name":"Don't know"}
+  ],
+  "cities": {
+    "1": [{"id":101,"name":"Chennai"},{"id":102,"name":"Coimbatore"},{"id":103,"name":"Madurai"},{"id":104,"name":"Salem"},{"id":105,"name":"Trichy"}],
+    "2": [{"id":201,"name":"Bengaluru"},{"id":202,"name":"Mysuru"},{"id":203,"name":"Mangaluru"}],
+    "3": [{"id":301,"name":"Kochi"},{"id":302,"name":"Thiruvananthapuram"},{"id":303,"name":"Kozhikode"}],
+    "4": [{"id":401,"name":"Visakhapatnam"},{"id":402,"name":"Vijayawada"},{"id":403,"name":"Guntur"}],
+    "5": [{"id":501,"name":"Hyderabad"},{"id":502,"name":"Warangal"},{"id":503,"name":"Karimnagar"}],
+    "6": [{"id":601,"name":"Mumbai"},{"id":602,"name":"Pune"},{"id":603,"name":"Nagpur"}],
+    "7": [{"id":701,"name":"Ahmedabad"},{"id":702,"name":"Surat"},{"id":703,"name":"Vadodara"}],
+    "8": [{"id":801,"name":"Kolkata"},{"id":802,"name":"Howrah"},{"id":803,"name":"Darjeeling"}],
+    "default": [{"id":901,"name":"City A"},{"id":902,"name":"City B"},{"id":903,"name":"City C"}]
+  }
+}
